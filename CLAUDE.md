@@ -31,3 +31,10 @@ Post-processing (system Python: numpy<1.24, opencv, scikit-image, yacs, h5py, py
 - `Dockerfile` (ubuntu:22.04 + official Blender 3.6.21 tarball + post-processing deps). Image `osrr/dlr-rm__oaisys:demo`.
 - `docker/run_demo.sh` (default CMD): `docker/make_demo_cfg.py` derives a small CPU config from the default cfg (320x240 with K scaled, 16 spp, 2 batches x 2 samples, env `DEMO_*`). It runs Blender with `-t ${DEMO_THREADS:-3}`, then `docker/check_outputs.py` (label classes, sky/infinite-depth consistency, depth range, instances lying on rocks). After that it runs the repo's HDF5 post-processing with `docker/pp_hdf5.yaml` and prints `[demo] RESULT: PASS|FAIL`.
 - `docker run --rm --name osrr_oaisys -v $PWD/out:/out osrr/dlr-rm__oaisys:demo`
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/dlr-rm__oaisys:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/dlr-rm__oaisys:demo osrr/dlr-rm__oaisys:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
