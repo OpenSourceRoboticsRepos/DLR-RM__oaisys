@@ -15,12 +15,12 @@ data: bundled (oaisys_data textures/rock meshes, 394 MB in repo); Blender 3.6.21
 demo: default OAISYS cfg reduced to 320x240, 16 spp, CPU, 2 batches x 2 samples; renders RGB, pinhole depth EXR, 2 semantic levels, instance masks; checks label/depth consistency; converts to HDF5 with the repo's post-processing
 run_command: docker build --progress=plain -t osrr/dlr-rm__oaisys:demo . && docker run --rm --name osrr_oaisys osrr/dlr-rm__oaisys:demo
 result: success
-result_detail: 4 procedural terrain scenes rendered on CPU (-t 3) in 184 s; semantic IDs {30 terrain, 60 rocks, 500 sky} / {200, 500} exactly as configured; sky mask == infinite depth on 100% of pixels; ground depth 1.1-129 m; 3-25 rock instances per frame, all on rock class; 4 HDF5 files written; RESULT: PASS
+result_detail: "4 procedural terrain scenes rendered on CPU (-t 3) in 184 s; semantic IDs {30 terrain, 60 rocks, 500 sky} / {200, 500} exactly as configured; sky mask == infinite depth on 100% of pixels; ground depth 1.1-129 m; 3-25 rock instances per frame, all on rock class; 4 HDF5 files written; RESULT: PASS"
 fixes: Blender version taken from run_oaisys.py (3.6.21, not 2.93 as in README); renderDevice GPU->CPU in the derived demo cfg; Blender called directly with -t 3 (run_oaisys.py has no thread option); numpy pinned to 1.23.5 for post_processing (uses np.bool); separate globs for the two semantic levels in the post-processing cfg
 image_size: 2.51 GB
 build_minutes: 1.5
 work_minutes: 20
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
