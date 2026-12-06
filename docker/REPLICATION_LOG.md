@@ -69,7 +69,8 @@ I looked at one of the RGB images: it shows a plausible rocky terrain under a lo
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2021/repos/DLR-RM__oaisys
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/DLR-RM__oaisys.git
+cd DLR-RM__oaisys
 docker build --progress=plain -t osrr/dlr-rm__oaisys:demo .
 docker run --rm --name osrr_oaisys -v $PWD/out:/out osrr/dlr-rm__oaisys:demo
 # env knobs: DEMO_THREADS=3 DEMO_BATCHES=2 DEMO_SAMPLES_PER_BATCH=2 DEMO_RES=320x240 DEMO_SPP=16
