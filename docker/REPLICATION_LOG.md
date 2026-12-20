@@ -87,4 +87,4 @@ docker run --rm --name osrr_oaisys -v $PWD/out:/out osrr/dlr-rm__oaisys:demo
 ## Maintenance (2026-12-20)
 
 - The GHCR image build (GitHub Actions, osrr-docker.yml) failed at the Blender download: https://download.blender.org/release/Blender3.6/blender-3.6.21-linux-x64.tar.xz answers 403 to the GitHub runner, although the URL has not moved and still works from other hosts. The Dockerfile now tries download.blender.org first, then the official Blender mirrors mirrors.ocf.berkeley.edu and ftp.nluug.nl, and checks the archive against the SHA-256 that blender.org publishes (blender-3.6.21.sha256). Same Blender version; the result above is unchanged.
-- CI result: CI_PENDING
+- CI result: GitHub Actions run 50681546618 succeeded; image pushed to ghcr.io/opensourceroboticsrepos/dlr-rm__oaisys:demo.
